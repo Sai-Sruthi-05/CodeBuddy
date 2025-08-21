@@ -61,7 +61,6 @@ class CodeBuddyBackground {
     });
   }
 
-  // ✅ Opens the SAME popup as clicking the extension icon
   async openPopup() {
     try {
       await chrome.action.openPopup();

@@ -14,7 +14,7 @@
   "host_permissions": [
     "https://leetcode.com/*",
     "http://localhost:3000/*",
-    "https://your-backend-url.render.com/*"
+    "https://codebuddy-va5d.onrender.com/*"
   ],
   "content_scripts": [
     {

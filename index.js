@@ -10,9 +10,10 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// -----------------------------
+// ✅ Serve static files from "server/public"
+app.use(express.static(path.join(__dirname, 'server', 'public')));
+
 // ✅ MongoDB connection
-// -----------------------------
 if (!process.env.MONGO_URI) {
   console.error("❌ MONGO_URI is missing in .env");
   process.exit(1);
@@ -22,20 +23,15 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("✅ Connected to MongoDB Atlas"))
   .catch(err => console.error("❌ MongoDB Error:", err));
 
-// -----------------------------
-// ✅ Define schema + model
-// -----------------------------
+// ✅ Schema & Model
 const UserLogSchema = new mongoose.Schema({
   userId: { type: String, required: true },
   timestamp: { type: Date, default: Date.now },
   ip: { type: String }
 });
-
 const UserLog = mongoose.model('UserLog', UserLogSchema);
 
-// -----------------------------
-// ✅ Health check
-// -----------------------------
+// ✅ Routes
 app.get('/health', (req, res) => {
   res.json({
     status: 'healthy',
@@ -44,9 +40,6 @@ app.get('/health', (req, res) => {
   });
 });
 
-// -----------------------------
-// ✅ Log visit
-// -----------------------------
 app.post('/log-visit', async (req, res) => {
   try {
     const { userId, timestamp } = req.body;
@@ -69,9 +62,6 @@ app.post('/log-visit', async (req, res) => {
   }
 });
 
-// -----------------------------
-// ✅ Get logs for dashboard
-// -----------------------------
 app.get('/get-logs', async (req, res) => {
   try {
     const logs = await UserLog.find().sort({ timestamp: -1 }).limit(100);
@@ -82,20 +72,15 @@ app.get('/get-logs', async (req, res) => {
   }
 });
 
-// -----------------------------
-// ✅ Serve Dashboard
-// -----------------------------
+// ✅ Dashboard route → serves dashboard.html automatically
 app.get('/dashboard', (req, res) => {
-  res.sendFile(path.join(__dirname, 'server', 'dashboard.html'));
+  res.sendFile(path.join(__dirname, 'server', 'public', 'dashboard.html'));
 });
 
-// -----------------------------
-// ✅ AI Routes (keep them)
-// -----------------------------
+// ✅ AI Services
 const hintService = require('./server/services/hintService');
 const explanationService = require('./server/services/explanationService');
 
-// AI Hint
 app.post('/api/hint', async (req, res) => {
   try {
     const { problem, settings } = req.body;
@@ -110,7 +95,6 @@ app.post('/api/hint', async (req, res) => {
   }
 });
 
-// AI Explanation
 app.post('/api/explain', async (req, res) => {
   try {
     const { problem } = req.body;
@@ -125,16 +109,13 @@ app.post('/api/explain', async (req, res) => {
   }
 });
 
-// Test Gemini connection
 app.get('/test-gemini', async (req, res) => {
   const aiService = require('./server/services/aiService');
   const result = await aiService.testConnection();
   res.json(result);
 });
 
-// -----------------------------
-// Error handler & 404
-// -----------------------------
+// ✅ Error handling
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ success: false, error: 'Something went wrong!' });
@@ -144,9 +125,7 @@ app.use('*', (req, res) => {
   res.status(404).json({ success: false, error: 'Endpoint not found' });
 });
 
-// -----------------------------
-// Start server
-// -----------------------------
+// ✅ Start server
 app.listen(PORT, () => {
   console.log(`🚀 CodeBuddy Backend running on port ${PORT}`);
   console.log(`📊 Health check: http://localhost:${PORT}/health`);

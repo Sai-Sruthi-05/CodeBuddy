@@ -162,7 +162,7 @@
     box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
-/* Scrollbar styling for modal */
+
 .codebuddy-modal-body::-webkit-scrollbar {
     width: 8px;
 }
@@ -181,7 +181,7 @@
     background: #a8a8a8;
 }
 
-/* Dragging states */
+
 .codebuddy-hint-button.dragging {
     opacity: 0.8;
     transform: scale(1.05);

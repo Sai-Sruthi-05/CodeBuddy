@@ -23,7 +23,6 @@ class CodeBuddyContent {
 
     this.makeDraggable(hintButton);
 
-    // ✅ now floating button triggers extension popup (not in-page modal)
     hintButton.addEventListener('click', () => {
       if (!this.isDragging) {
         console.log('CodeBuddy: Floating button clicked → opening popup');
@@ -89,9 +88,6 @@ class CodeBuddyContent {
     console.log('CodeBuddy: Draggable button inserted');
   }
 
-  // ------------------------------
-  // Still keep these for popup → content.js communication
-  // ------------------------------
   setupMessageListener() {
     chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       switch (request.action) {

@@ -71,7 +71,7 @@
   <script>
     async function fetchLogs() {
       try {
-        const res = await fetch('/get-logs'); // ✅ relative path (works local + deployed)
+        const res = await fetch('/get-logs'); 
         const result = await res.json();
 
         const tbody = document.querySelector('#logsTable tbody');
@@ -102,7 +102,7 @@
       }
     }
 
-    // Initial load + auto-refresh every 5s
+
     fetchLogs();
     setInterval(fetchLogs, 5000);
   </script>

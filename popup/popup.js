@@ -1,13 +1,16 @@
 class CodeBuddyPopup {
   constructor() {
-    this.backendUrl = 'http://localhost:3000';
+    const DEV_MODE = false; 
+    this.backendUrl = DEV_MODE 
+    ? "http://localhost:3000"
+    : "https://codebuddy-va5d.onrender.com";
     this.buttonsDisabled = true;
     this.init();
   }
 
   async init() {
-    await this.ensureUserId();      // Make sure a userId exists
-    await this.logUserVisit();      // Log visit every popup open
+    await this.ensureUserId();      
+    await this.logUserVisit();      
     this.bindEvents();
     await this.checkConnection();
     await this.loadSettings();
