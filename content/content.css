@@ -1,0 +1,189 @@
+.codebuddy-hint-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: grab;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    z-index: 999999;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    white-space: nowrap;
+    min-width: 130px;
+    text-align: center;
+    user-select: none;
+    position: fixed !important;
+}
+
+.codebuddy-hint-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+.codebuddy-hint-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.codebuddy-hint-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+.codebuddy-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.codebuddy-modal-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 650px;
+    width: 90%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+    animation: codebuddyModalSlideIn 0.4s ease-out;
+}
+
+@keyframes codebuddyModalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.codebuddy-modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.codebuddy-modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.codebuddy-modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.codebuddy-modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.codebuddy-modal-body {
+    padding: 30px;
+    max-height: 100%;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.codebuddy-content-text {
+    line-height: 1.7;
+    color: #333;
+    font-size: 16px;
+}
+
+.codebuddy-content-text strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.codebuddy-content-text code {
+    background: #f8f9fa;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 14px;
+    color: #e83e8c;
+}
+
+.codebuddy-modal-footer {
+    padding: 25px;
+    border-top: 1px solid #eee;
+    text-align: right;
+    background: #f8f9fa;
+    flex-shrink: 0;
+}
+
+.codebuddy-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.codebuddy-btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.codebuddy-btn-primary:hover {
+    background: #5a67d8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Scrollbar styling for modal */
+.codebuddy-modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.codebuddy-modal-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.codebuddy-modal-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.codebuddy-modal-body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Dragging states */
+.codebuddy-hint-button.dragging {
+    opacity: 0.8;
+    transform: scale(1.05);
+    cursor: grabbing;
+}

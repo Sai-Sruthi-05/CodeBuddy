@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CodeBuddy User Logs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #007BFF;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    #refreshNote {
+      margin-top: 10px;
+      color: #666;
+      font-size: 14px;
+    }
+    #logCount {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+    .empty {
+      text-align: center;
+      color: #999;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 CodeBuddy User Logs</h1>
+  <p id="refreshNote">⏳ Auto-refreshes every 5 seconds</p>
+  <p id="logCount">Loading logs...</p>
+
+  <table id="logsTable">
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Timestamp</th>
+        <th>IP Address</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="3" class="empty">Fetching logs...</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    async function fetchLogs() {
+      try {
+        const res = await fetch('/get-logs'); // ✅ relative path (works local + deployed)
+        const result = await res.json();
+
+        const tbody = document.querySelector('#logsTable tbody');
+        tbody.innerHTML = '';
+
+        if (!result.success || !result.logs || result.logs.length === 0) {
+          document.getElementById('logCount').textContent = "No logs available yet.";
+          tbody.innerHTML = '<tr><td colspan="3" class="empty">No data found</td></tr>';
+          return;
+        }
+
+        const logs = result.logs;
+        document.getElementById('logCount').textContent = `Total Logs: ${logs.length}`;
+
+        logs.forEach(log => {
+          const row = document.createElement('tr');
+          const ts = log.timestamp ? new Date(log.timestamp).toLocaleString() : 'N/A';
+          row.innerHTML = `
+            <td>${log.userId}</td>
+            <td>${ts}</td>
+            <td>${log.ip || 'N/A'}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (err) {
+        console.error('Error fetching logs:', err);
+        document.getElementById('logCount').textContent = "⚠️ Error fetching logs.";
+      }
+    }
+
+    // Initial load + auto-refresh every 5s
+    fetchLogs();
+    setInterval(fetchLogs, 5000);
+  </script>
+</body>
+</html>
